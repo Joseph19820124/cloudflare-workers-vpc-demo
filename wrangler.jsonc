@@ -1,0 +1,32 @@
+{
+  // Cloudflare Workers VPC Demo 配置
+  "name": "cloudflare-workers-vpc-demo",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-01-01",
+  
+  // VPC Service Bindings
+  // 在 Cloudflare Dashboard 创建 VPC Service 后，填入 service_id
+  "services": [
+    {
+      "binding": "PRIVATE_API",
+      "service_id": "<YOUR_VPC_SERVICE_ID_FOR_API>",  // 替换为实际的 service_id
+      "environment": "production"
+    },
+    {
+      "binding": "S3_ENDPOINT",
+      "service_id": "<YOUR_VPC_SERVICE_ID_FOR_S3>",   // 替换为实际的 service_id
+      "environment": "production"
+    }
+  ],
+
+  // 可选：环境变量
+  "vars": {
+    "ENVIRONMENT": "production"
+  },
+
+  // 开发配置
+  "dev": {
+    "port": 8787,
+    "local_protocol": "http"
+  }
+}
